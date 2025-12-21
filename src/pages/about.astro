@@ -1,63 +1,126 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
+import AboutHeroImage from '../assets/yukikawa_fursona.PNG';
 import Layout from '../layouts/BlogPost.astro';
 ---
 
 <Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
+	title="关于我"
+	description="雪川 Yukikawa"
+	pubDate={new Date('Dec 22 2025')}
 	heroImage={AboutHeroImage}
 >
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
+	<p class="nickname">
+		名字叫雪川，是一只可爱的粉白配色猫咪，所以混熟了大家都叫我粉猫
 	</p>
 
-	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
-	</p>
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+	<section class="detailed-info">
+		<h2 id="我的详细介绍">我的详细介绍</h2>
 
-	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
-	</p>
+		<ol class="info-list">
+			<li>ADHD（专业确诊） & ASD（自我诊断）</li>
+			<li>活动于山东青岛 <del>/潍坊</del></li>
+			<li>
+				<del>万金油专业</del>机电一体化大专低材毕业生，
+				机电设备调维小能手，你平常看到的通上电或压缩空气就能动的东西都是我的强项
+			</li>
+			<li>
+				目前业余学习 Python, Web 开发三件套 和 C，
+				面向 Google/StackOverflow/Gemini 编程
+			</li>
+			<li>
+				<a href="https://help.flypy.com/#/up" target="_blank" rel="noopener noreferrer">
+					小鹤双拼
+				</a>
+				使用者
+			</li>
+			<li>
+				业余无线电爱好者
+				<a href="https://www.qrz.com/db/BI4LNE" target="_blank" rel="noopener noreferrer">
+					我的 QRZ.com 主页
+				</a>
+			</li>
+		</ol>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
+		<div class="brain-image">
+			<img
+				alt="我的脑子🧠"
+				height="500"
+				src="/src/assets/yukikawa_aspie.png"
+				width="500"
+				class="aspie-brain"
+			/>
+		</div>
+	</section>
+
+	<section class="projects">
+		<h2>自己写的小项目：</h2>
+
+		<ol class="project-list">
+			<li>
+				<a href="https://github.com/TinQlo/Giwifi-Auto-Auth-Public" target="_blank" rel="noopener noreferrer">
+					Giwifi-Auto-Auth-Public
+				</a>
+				基于 python selenium 和 firefox geckodriver 的 Giwifi 自动认证脚本，
+				<del>（有朝一日可能会重构成Windows&Linux通用版）</del>
+			</li>
+			<li>
+				<a href="https://github.com/TinQlo/LogFly" target="_blank" rel="noopener noreferrer">
+					LogFly
+				</a>
+				简单的 python 打 log 小工具（自造轮子，当初造的时候还不懂 logging）
+			</li>
+			<li>
+				<a href="https://github.com/TinQlo/Height-calculator" target="_blank" rel="noopener noreferrer">
+					Height-calculator
+				</a>
+				身高计算器 python 版，<del>输入你的身高就可计算出你的身高</del>
+			</li>
+		</ol>
+
+		<h3>fork别人的项目：</h3>
+
+		<ol class="forked-list">
+			<li>
+				<a href="https://github.com/TinQlo/3DLotteryBB" target="_blank" rel="noopener noreferrer">
+					3DLotteryBB
+				</a>
+				在 onthedesk/3DLottery 基础上开发的带有<del>黑箱</del>调试功能的公司年会抽奖程序
+			</li>
+		</ol>
+	</section>
+
+	<section class="contact">
+		<h2>娱乐 or 联系我：</h2>
+
+		<ul class="contact-links">
+			<li>
+				<a href="https://steamcommunity.com/id/furry-yuki" target="_blank" rel="noopener noreferrer">
+					Steam
+				</a>
+			</li>
+			<li>
+				<a href="mailto:bi4lne@icloud.com">
+					E-Mail
+				</a>
+			</li>
+		</ul>
+	</section>
+
+	<section class="friendship-links">
+		<h2>友情链接：</h2>
+
+		<ul class="friend-links">
+			<li>
+				<a href="https://catme0w.org/" target="_blank" rel="noopener noreferrer">
+					catme0w猫喵
+				</a>
+			</li>
+			<li>
+				<a href="https://blog.ianxia.com/" target="_blank" rel="noopener noreferrer">
+					Bigsk比格<del>自助披萨</del>
+				</a>
+			</li>
+		</ul>
+	</section>
 </Layout>
