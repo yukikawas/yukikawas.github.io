@@ -130,7 +130,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : nu
 								<span class="post-nav-title">{newer.title}</span>
 							</a>
 						) : (
-							<span />
+							<span aria-hidden="true"></span>
 						)}
 						{older ? (
 							<a class="post-nav-item next" href={older.href}>
@@ -138,7 +138,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : nu
 								<span class="post-nav-title">{older.title}</span>
 							</a>
 						) : (
-							<span />
+							<span aria-hidden="true"></span>
 						)}
 					</nav>
 				)

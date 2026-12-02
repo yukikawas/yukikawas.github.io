@@ -4,7 +4,7 @@
 
 ## 本地开发
 
-需要 Node.js 22（或 20.3 以上；`astro@5` 不支持更老的版本）。
+需要 Node.js 22.12 或更高（Astro 7 的要求）。
 
 ```bash
 npm install
@@ -53,6 +53,10 @@ src/
 ## 改配色与字体
 
 所有颜色、圆角、阴影、字体栈都在 `src/styles/global.css` 顶部的 `:root` 与 `:root[data-theme='dark']` 里。改 `--rose`、`--paper`、`--ink` 等变量即可整体换肤。
+
+## 依赖说明
+
+当前把 `astro` 固定在 `7.3.8`、`@astrojs/sitemap` 固定在 `3.7.4`：Astro 7.4+ 要求 Node ≥22.23.4，sitemap 3.7.5+ 要求 ≥22.22.1，而本项目仍保留 Node 22.12+ 的兼容范围。等把 Node 升到 24 后，可以执行 `npm install astro@latest @astrojs/sitemap@latest`，剩余的 1 个 moderate 审计项也会随之消失。
 
 ## 部署
 
