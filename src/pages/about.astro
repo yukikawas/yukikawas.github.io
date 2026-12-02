@@ -1,20 +1,18 @@
 ---
-import AboutHeroImage from '../assets/yukikawa_fursona.PNG';
-import Layout from '../layouts/BlogPost.astro';
+import Fursona from '../assets/yukikawa_fursona.PNG';
+import PageLayout from '../layouts/PageLayout.astro';
 ---
 
-<Layout
+<PageLayout
 	title="关于我"
-	description="雪川 Yukikawa"
-	pubDate={new Date('Dec 22 2025')}
-	heroImage={AboutHeroImage}
+	description="雪川（Yukikawa），一只粉白配色的猫咪，机电一体化出身，业余学习 Python 与 Web，业余无线电爱好者 BI4LNE。"
+	eyebrow="About"
+	lede="名字叫雪川，一只粉白配色的猫咪，混熟了都叫我粉猫。"
+	heroImage={Fursona}
+	heroAlt="雪川的拟兽形象插画"
+	heroShape="portrait"
 >
-	<p class="nickname">
-		名字叫雪川，是一只可爱的粉白配色猫咪，所以混熟了大家都叫我粉猫
-	</p>
-
-
-	<section class="detailed-info">
+	<section>
 		<h2 id="我的详细介绍">我的详细介绍</h2>
 
 		<ol class="info-list">
@@ -22,92 +20,126 @@ import Layout from '../layouts/BlogPost.astro';
 			<li>
 				<del>万金油专业</del>机电一体化大专低材毕业生，机电设备调维小能手，你平常看到的通上电或压缩空气就能动的东西都是我的强项
 			</li>
+			<li>目前业余学习 Python, Web 开发三件套 和 C，面向 Google/StackOverflow/Gemini 编程</li>
 			<li>
-				目前业余学习 Python, Web 开发三件套 和 C，面向 Google/StackOverflow/Gemini 编程
-			</li>
-			<li>
-				<a href="https://help.flypy.com/#/up" target="_blank" rel="noopener noreferrer">
-					小鹤双拼
-				</a>
+				<a href="https://help.flypy.com/#/up" target="_blank" rel="noopener noreferrer">小鹤双拼</a>
 				使用者
 			</li>
 			<li>
 				业余无线电爱好者
-				<a href="https://www.qrz.com/db/BI4LNE" target="_blank" rel="noopener noreferrer">
-					我的 QRZ.com 主页
-				</a>
+				<a href="https://www.qrz.com/db/BI4LNE" target="_blank" rel="noopener noreferrer">我的 QRZ.com 主页</a>
 			</li>
 		</ol>
 	</section>
 
-	<section class="projects">
-		<h2>自己写的小项目：</h2>
+	<section>
+		<h2>自己写的小项目</h2>
 
 		<ol class="project-list">
 			<li>
-				<a href="https://github.com/TinQlo/Giwifi-Auto-Auth-Public" target="_blank" rel="noopener noreferrer">
-					Giwifi-Auto-Auth-Public
-				</a>
+				<a href="https://github.com/TinQlo/Giwifi-Auto-Auth-Public" target="_blank" rel="noopener noreferrer"
+					>Giwifi-Auto-Auth-Public</a
+				>
 				基于 python selenium 和 firefox geckodriver 的 Giwifi 自动认证脚本，
-				<del>（有朝一日可能会重构成Windows&Linux通用版）</del>
+				<del>（有朝一日可能会重构成 Windows &amp; Linux 通用版）</del>
 			</li>
 			<li>
-				<a href="https://github.com/TinQlo/LogFly" target="_blank" rel="noopener noreferrer">
-					LogFly
-				</a>
+				<a href="https://github.com/TinQlo/LogFly" target="_blank" rel="noopener noreferrer">LogFly</a>
 				简单的 python 打 log 小工具（自造轮子，当初造的时候还不懂 logging）
 			</li>
 			<li>
-				<a href="https://github.com/TinQlo/Height-calculator" target="_blank" rel="noopener noreferrer">
-					Height-calculator
-				</a>
+				<a href="https://github.com/TinQlo/Height-calculator" target="_blank" rel="noopener noreferrer"
+					>Height-calculator</a
+				>
 				身高计算器 python 版，<del>输入你的身高就可计算出你的身高</del>
 			</li>
 		</ol>
 
-		<h3>fork别人的项目：</h3>
+		<h3>fork 别人的项目</h3>
 
 		<ol class="forked-list">
 			<li>
-				<a href="https://github.com/TinQlo/3DLotteryBB" target="_blank" rel="noopener noreferrer">
-					3DLotteryBB
-				</a>
+				<a href="https://github.com/TinQlo/3DLotteryBB" target="_blank" rel="noopener noreferrer">3DLotteryBB</a>
 				在 onthedesk/3DLottery 基础上开发的带有<del>黑箱</del>调试功能的公司年会抽奖程序
 			</li>
 		</ol>
 	</section>
 
-	<section class="contact">
-		<h2>娱乐 or 联系我：</h2>
+	<section>
+		<h2>娱乐 or 联系我</h2>
 
 		<ul class="contact-links">
 			<li>
-				<a href="https://steamcommunity.com/id/furry-yuki" target="_blank" rel="noopener noreferrer">
-					Steam
-				</a>
+				<a href="https://steamcommunity.com/id/furry-yuki" target="_blank" rel="noopener noreferrer">Steam</a>
 			</li>
-			<li>
-				<a href="mailto:bi4lne@icloud.com">
-					E-Mail
-				</a>
-			</li>
+			<li><a href="mailto:bi4lne@icloud.com">E-Mail</a></li>
+			<li><a href="/rss.xml">RSS</a></li>
 		</ul>
 	</section>
 
-	<section class="friendship-links">
-		<h2>友情链接：</h2>
+	<section>
+		<h2>友情链接</h2>
 
 		<ul class="friend-links">
 			<li>
-				<a href="https://catme0w.org/" target="_blank" rel="noopener noreferrer">
-					catme0w猫喵
-				</a>
+				<a href="https://catme0w.org/" target="_blank" rel="noopener noreferrer">catme0w 猫喵</a>
 			</li>
 			<li>
-				<a href="https://blog.ianxia.com/" target="_blank" rel="noopener noreferrer">
-					Bigsk比格<del>自助披萨</del>
-				</a>
+				<a href="https://blog.ianxia.com/" target="_blank" rel="noopener noreferrer">Bigsk 比格<del>自助披萨</del></a>
 			</li>
 		</ul>
 	</section>
-</Layout>
+</PageLayout>
+
+<style>
+	section > h2:first-child {
+		margin-top: 0;
+	}
+
+	.info-list,
+	.project-list,
+	.forked-list {
+		padding-left: 1.25rem;
+	}
+
+	.info-list li,
+	.project-list li,
+	.forked-list li {
+		margin-bottom: 0.85rem;
+	}
+
+	.contact-links,
+	.friend-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin: 1.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.contact-links a,
+	.friend-links a {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.45rem 1rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--ink-2);
+		font-size: 0.9rem;
+		text-decoration: none;
+		transition:
+			color 0.2s ease,
+			border-color 0.2s ease,
+			background-color 0.2s ease;
+	}
+
+	.contact-links a:hover,
+	.friend-links a:hover {
+		color: var(--rose);
+		border-color: rgba(var(--rose-rgb), 0.4);
+		background: rgba(var(--rose-rgb), 0.06);
+		text-decoration: none;
+	}
+</style>

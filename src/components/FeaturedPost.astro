@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+import { postPath, readingTime } from '../utils';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, heroImage, tags } = post.data;
+const minutes = readingTime(post.body);
+---
+
+<a class:list={['featured', { 'no-media': !heroImage }]} href={postPath(post)}>
+	{
+		heroImage && (
+			<div class="featured-media">
+				<Image
+					src={heroImage}
+					alt={title}
+					width={960}
+					height={480}
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</div>
+		)
+	}
+
+	<div class="featured-body">
+		{!heroImage && <span class="featured-watermark" aria-hidden="true">{pubDate.getFullYear()}</span>}
+		<p class="eyebrow">最新</p>
+		<h2>{title}</h2>
+		<p>{description}</p>
+		<div class="featured-meta">
+			<FormattedDate date={pubDate} />
+			<span>·</span>
+			<span>{minutes} 分钟</span>
+			{tags.slice(0, 3).map((tag) => <span class="tag">{tag}</span>)}
+		</div>
+		<span class="featured-more">阅读全文 →</span>
+	</div>
+</a>

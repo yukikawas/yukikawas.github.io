@@ -1,20 +1,82 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Fursona from '../assets/yukikawa_fursona.PNG';
+import FeaturedPost from '../components/FeaturedPost.astro';
+import PostRow from '../components/PostRow.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { sortPosts } from '../utils';
+
+const posts = sortPosts(await getCollection('blog'));
+const [latest, ...rest] = posts;
+const recent = rest.slice(0, 4);
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>Yukikawa's blog</h1>
-		</main>
-		<Footer />
-	</body>
-</html>
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<div class="shell">
+		<section class="hero" aria-labelledby="hero-title">
+			<div class="hero-avatar">
+				<Image
+					src={Fursona}
+					alt="雪川的拟兽形象插画"
+					width={440}
+					height={440}
+					loading="eager"
+					fetchpriority="high"
+				/>
+			</div>
+
+			<div class="hero-copy">
+				<p class="eyebrow">你好，我是</p>
+				<h1 class="hero-title" id="hero-title">雪川</h1>
+				<p class="hero-roman">Yukikawa</p>
+				<p class="hero-bio">
+					一只粉白配色的猫咪，混熟了都叫我<strong>粉猫</strong>。平时和机电设备打交道，闲下来写点代码，也把一些小事记在这里。
+				</p>
+
+				<ul class="meta-list">
+					<li>山东青岛</li>
+					<li>业余无线电 BI4LNE</li>
+				</ul>
+
+				<div class="hero-actions">
+					<a class="btn btn-primary" href="/blog">读读文章 →</a>
+					<a class="btn btn-ghost" href="/about">关于我</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="latest-heading">
+			<div class="section-head">
+				<div>
+					<p class="eyebrow">最近写了什么</p>
+					<h2 class="section-title" id="latest-heading">最新文章</h2>
+				</div>
+				<a class="section-link" href="/blog">全部文章 →</a>
+			</div>
+
+			{
+				latest ? (
+					<FeaturedPost post={latest} />
+				) : (
+					<p class="empty">还没有文章，去 src/content/blog 写一篇吧。</p>
+				)
+			}
+
+			{
+				recent.length > 0 && (
+					<ul class="post-list recent-list">
+						{recent.map((post) => (
+							<li>
+								<PostRow post={post} />
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</section>
+
+		<p class="home-note">喜欢的话，可以<a href="/rss.xml">通过 RSS 订阅</a>。</p>
+	</div>
+</BaseLayout>

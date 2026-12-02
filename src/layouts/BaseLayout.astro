@@ -1,0 +1,83 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+	title?: string;
+	description?: string;
+	image?: ImageMetadata;
+	type?: 'website' | 'article';
+	publishedTime?: string;
+	noindex?: boolean;
+}
+
+const { title, description, image, type, publishedTime, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead
+			title={title}
+			description={description}
+			image={image}
+			type={type}
+			publishedTime={publishedTime}
+			noindex={noindex}
+		/>
+		<slot name="head" />
+		<script is:inline>
+			// 在首次绘制前确定主题，避免闪白。
+			(() => {
+				try {
+					const stored = localStorage.getItem('theme');
+					const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					document.documentElement.dataset.theme =
+						stored === 'dark' || stored === 'light' ? stored : prefersDark ? 'dark' : 'light';
+				} catch {
+					document.documentElement.dataset.theme = 'light';
+				}
+			})();
+		</script>
+	</head>
+	<body>
+		<a class="skip-link" href="#main">跳到主要内容</a>
+		<Header />
+		<main id="main" class="site-main">
+			<slot />
+		</main>
+		<Footer />
+		<script is:inline>
+			(() => {
+				const root = document.documentElement;
+				const button = document.querySelector('[data-theme-toggle]');
+
+				const syncLabel = () => {
+					if (!button) return;
+					button.setAttribute(
+						'aria-label',
+						root.dataset.theme === 'dark' ? '切换到浅色模式' : '切换到深色模式',
+					);
+				};
+
+				syncLabel();
+
+				document.addEventListener('click', (event) => {
+					const target = event.target instanceof Element ? event.target.closest('[data-theme-toggle]') : null;
+					if (!target) return;
+
+					const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+					root.dataset.theme = next;
+					try {
+						localStorage.setItem('theme', next);
+					} catch {
+						/* 隐私模式下忽略 */
+					}
+					syncLabel();
+				});
+			})();
+		</script>
+	</body>
+</html>

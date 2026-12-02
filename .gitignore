@@ -5,6 +5,10 @@ dist/
 
 # dependencies
 node_modules/
+.npm-cache/
+
+# local preview artifacts
+.preview/
 
 # logs
 npm-debug.log*

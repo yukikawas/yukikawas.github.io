@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	eyebrow?: string;
+	lede?: string;
+	heroImage?: ImageMetadata;
+	heroAlt?: string;
+	heroShape?: 'wide' | 'portrait';
+}
+
+const { title, description, eyebrow, lede, heroImage, heroAlt = '', heroShape = 'wide' } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} image={heroImage}>
+	<div class="shell">
+		<header class="page-head page-head-narrow">
+			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+			<h1>{title}</h1>
+			{lede && <p>{lede}</p>}
+		</header>
+
+		{
+			heroImage && (
+				<div class:list={['page-hero', `page-hero--${heroShape}`]}>
+					<Image src={heroImage} alt={heroAlt} loading="eager" fetchpriority="high" />
+				</div>
+			)
+		}
+
+		<div class="measure">
+			<div class="prose">
+				<slot />
+			</div>
+		</div>
+	</div>
+</BaseLayout>

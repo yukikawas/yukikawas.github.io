@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import PostRow from '../../components/PostRow.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { sortPosts } from '../../utils';
+
+type Props = {
+	tag: string;
+	posts: CollectionEntry<'blog'>[];
+};
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+
+	return tags.map((tag) => ({
+		params: { tag },
+		props: {
+			tag,
+			posts: sortPosts(posts.filter((post) => post.data.tags.includes(tag))),
+		},
+	}));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`标签：${tag}`} description={`标签「${tag}」下的全部文章，共 ${posts.length} 篇。`}>
+	<div class="shell">
+		<header class="page-head">
+			<p class="eyebrow">Tag</p>
+			<h1>#{tag}</h1>
+			<p>共 <span class="page-count">{posts.length}</span> 篇文章。</p>
+		</header>
+
+		<ul class="post-list" style="margin-top:1.5rem">
+			{posts.map((post) => (
+				<li>
+					<PostRow post={post} />
+				</li>
+			))}
+		</ul>
+
+		<p class="archive-foot">
+			<a href="/tags">← 所有标签</a>
+		</p>
+	</div>
+</BaseLayout>

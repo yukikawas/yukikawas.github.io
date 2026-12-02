@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { pad2, postPath, readingTime } from '../utils';
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+const minutes = readingTime(post.body);
+---
+
+<a class="post-row" href={postPath(post)}>
+	<time class="post-date" datetime={pubDate.toISOString()}>
+		<span class="post-year">{pubDate.getFullYear()}</span>
+		<span class="post-day">{pad2(pubDate.getMonth() + 1)}/{pad2(pubDate.getDate())}</span>
+	</time>
+
+	<div class="post-body">
+		<h3>{title}</h3>
+		<p>{description}</p>
+		<div class="post-meta-line">
+			{tags.map((tag) => <span class="tag">{tag}</span>)}
+			<span class="post-minutes">{minutes} 分钟</span>
+		</div>
+	</div>
+
+	<span class="post-arrow" aria-hidden="true">→</span>
+</a>

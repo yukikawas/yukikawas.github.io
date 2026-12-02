@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { tagPath } from '../../utils';
+
+const posts = await getCollection('blog');
+const counts = new Map<string, number>();
+
+for (const post of posts) {
+	for (const tag of post.data.tags) {
+		counts.set(tag, (counts.get(tag) ?? 0) + 1);
+	}
+}
+
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'));
+---
+
+<BaseLayout title="标签" description="按标签浏览雪川的文章。" noindex={tags.length === 0}>
+	<div class="shell">
+		<header class="page-head">
+			<p class="eyebrow">Tags</p>
+			<h1>标签</h1>
+			<p>
+				{tags.length > 0
+					? `共 ${tags.length} 个标签，挑一个感兴趣的看看。`
+					: '按标签浏览文章。'}
+			</p>
+		</header>
+
+		{
+			tags.length > 0 ? (
+				<ul class="tag-cloud">
+					{tags.map(([tag, count]) => (
+						<li>
+							<a class="tag" href={tagPath(tag)}>
+								{tag} <span class="tag-count">{count}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			) : (
+				<p class="empty" style="margin-top:2rem">
+					还没有标签。给文章加上 <code>tags</code> 就会出现在这里。
+				</p>
+			)
+		}
+	</div>
+</BaseLayout>
