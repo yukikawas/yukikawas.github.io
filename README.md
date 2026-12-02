@@ -4,7 +4,7 @@
 
 ## 本地开发
 
-需要 Node.js 22.12 或更高（Astro 7 的要求）。
+需要 Node.js 22.12 或更高（GitHub Actions 使用 Node 24，自带 npm 11）。
 
 ```bash
 npm install
