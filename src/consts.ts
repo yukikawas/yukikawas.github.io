@@ -1,7 +1,7 @@
 // 站点全局信息，可在任意组件中通过 import 使用。
 
 export const SITE_TITLE = '😸 雪川 Yukikawa 的 Blog';
-export const SITE_DESCRIPTION = '雪川的个人博客 —— 记录代码、业余无线电，还有生活里的小事。';
+export const SITE_DESCRIPTION = '雪川的个人博客 —— 记录代码，还有生活里的小事。';
 export const SITE_AUTHOR = '雪川';
 export const SITE_URL = 'https://yukikawas.github.io';
 export const SITE_LANG = 'zh-CN';

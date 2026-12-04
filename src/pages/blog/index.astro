@@ -21,13 +21,13 @@ const hasTags = posts.some((post) => post.data.tags.length > 0);
 
 <BaseLayout
 	title="文章"
-	description={`雪川的全部文章，共 ${posts.length} 篇。关于代码、业余无线电，还有生活里的小事。`}
+	description={`雪川的全部文章，共 ${posts.length} 篇。关于代码，还有生活里的小事。`}
 >
 	<div class="shell">
 		<header class="page-head">
 			<p class="eyebrow">Writing</p>
 			<h1>文章</h1>
-			<p>共 <span class="page-count">{posts.length}</span> 篇，写代码、无线电，也写生活里的小事。</p>
+			<p>共 <span class="page-count">{posts.length}</span> 篇，写代码，也写生活里的小事。</p>
 		</header>
 
 		{
